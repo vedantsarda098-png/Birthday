@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Birthday Sanvi 🎂</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+
+<style>
+*{box-sizing:border-box}
+
+body{
+  margin:0;
+  font-family:Poppins,sans-serif;
+  background:#000;
+  color:#fff;
+  overflow:hidden;
+}
+
+.screen{
+  position:fixed;
+  inset:0;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  text-align:center;
+  padding:24px;
+  opacity:0;
+  pointer-events:none;
+  transition:opacity .7s ease;
+}
+.screen.active{opacity:1;pointer-events:auto}
+
+h1{
+  font-family:"Dancing Script";
+  font-size:3rem;
+}
+p{
+  max-width:420px;
+  line-height:1.6;
+}
+
+button{
+  margin-top:26px;
+  padding:14px 36px;
+  border:none;
+  border-radius:40px;
+  background:linear-gradient(135deg,#ff6fae,#8b5cf6);
+  color:#fff;
+  font-weight:600;
+  cursor:pointer;
+}
+
+/* ENTRY */
+#s0{background:#0d0d0d}
+#glow{
+  position:absolute;
+  inset:0;
+  background:radial-gradient(circle,rgba(255,240,250,.55),transparent 70%);
+  opacity:0;
+  transition:1.2s;
+}
+#glow.show{opacity:1}
+
+/* NORMAL SCREENS */
+#s1,#s2,#s3{background:#f0f8ff;color:#000}
+#s4{background:#ffdda6;color:#000}
+
+/* MESSAGE SCREEN */
+#s5{
+  background:linear-gradient(135deg,#fbc2eb,#a6c1ee);
+  color:#000;
+}
+
+/* CONFETTI */
+.confetti{
+  position:fixed;
+  top:-10px;
+  width:10px;
+  height:14px;
+  animation:fall linear forwards;
+}
+@keyframes fall{
+  to{transform:translateY(110vh) rotate(720deg);opacity:0}
+}
+
+/* FIREWORKS */
+.fire{
+  position:fixed;
+  width:8px;
+  height:8px;
+  border-radius:50%;
+  animation:boom 1.5s ease-out forwards;
+}
+@keyframes boom{
+  to{transform:translate(var(--x),var(--y)) scale(0);opacity:0}
+}
+
+/* ROCKET */
+.rocket{
+  position:fixed;
+  bottom:-20px;
+  width:6px;
+  height:20px;
+  background:#fff;
+  border-radius:3px;
+  animation:launch 1s ease-out forwards;
+}
+@keyframes launch{
+  to{transform:translateY(-75vh)}
+}
+.spark{
+  position:fixed;
+  width:6px;
+  height:6px;
+  border-radius:50%;
+  animation:explode 1.4s ease-out forwards;
+}
+@keyframes explode{
+  to{transform:translate(var(--x),var(--y)) scale(0);opacity:0}
+}
+</style>
+</head>
+
+<body>
+
+<!-- ENTRY -->
+<div id="s0" class="screen active">
+  <div id="glow"></div>
+  <h1 id="s0text">Why is it so dark here… 🌑</h1>
+  <button onclick="turnOnLights()">Turn on lights ✨</button>
+</div>
+
+<!-- SCREEN 1 -->
+<div id="s1" class="screen">
+  <h1>Now I can see… 👀✨</h1>
+  <p>But suddenly… why am I feeling something special?</p>
+  <button onclick="go('s2')">Tap gently ✨</button>
+</div>
+
+<!-- SCREEN 2 -->
+<div id="s2" class="screen">
+  <h1>Hmm… 💭</h1>
+  <p>Now I know why I’m feeling special.</p>
+  <button onclick="go('s3')">Hmm… why?</button>
+</div>
+
+<!-- SCREEN 3 -->
+<div id="s3" class="screen">
+  <h1>Because it is</h1>
+  <h1 style="color:#ffd166">18th January</h1>
+  <p>The birthday of the smartest, sweetest, cutest and the most beautiful girl in the universe 🌠</p>
+  <button onclick="go('s4')">Next</button>
+</div>
+
+<!-- SCREEN 4 : CELEBRATION -->
+<div id="s4" class="screen">
+  <h1>HAPPY BIRTHDAY<br>SANVIIIEEE 🎂💖</h1>
+</div>
+
+<!-- MESSAGE SCREEN -->
+<div id="s5" class="screen">
+  <h1 id="msgTitle"></h1>
+  <p id="msgText"></p>
+  <button onclick="nextMsg()">Next ✨</button>
+</div>
+
+<script>
+let screens=document.querySelectorAll(".screen");
+
+function go(id){
+  screens.forEach(s=>s.classList.remove("active"));
+  document.getElementById(id).classList.add("active");
+
+  if(id==="s4"){
+    bigCelebration();
+    rocketShow();
+    setTimeout(()=>go("s5"),4500);
+  }
+}
+
+/* ENTRY */
+function turnOnLights(){
+  document.getElementById("glow").classList.add("show");
+  setTimeout(()=>{
+    go("s1");
+  },2500);
+}
+
+/* CONFETTI */
+function softConfetti(n){
+  for(let i=0;i<n;i++){
+    const c=document.createElement("div");
+    c.className="confetti";
+    c.style.left=Math.random()*100+"vw";
+    c.style.background=["#ff6fae","#ffd166","#a8e6cf"][Math.random()*3|0];
+    c.style.animationDuration=3+Math.random()*2+"s";
+    document.body.appendChild(c);
+    setTimeout(()=>c.remove(),6000);
+  }
+}
+
+/* FIREWORKS */
+function bigCelebration(){
+  softConfetti(300);
+  for(let i=0;i<140;i++){
+    const f=document.createElement("div");
+    f.className="fire";
+    f.style.background=["#ff6fae","#ffd166","#fff","#a8e6cf"][Math.random()*4|0];
+    f.style.left="50vw";
+    f.style.top="50vh";
+    f.style.setProperty("--x",(Math.random()-0.5)*900+"px");
+    f.style.setProperty("--y",(Math.random()-0.5)*900+"px");
+    document.body.appendChild(f);
+    setTimeout(()=>f.remove(),1800);
+  }
+}
+
+/* ROCKETS */
+function rocketShow(){
+  for(let i=0;i<14;i++){
+    setTimeout(()=>{
+      const r=document.createElement("div");
+      r.className="rocket";
+      r.style.left=Math.random()*100+"vw";
+      document.body.appendChild(r);
+      setTimeout(()=>{
+        const pos=r.getBoundingClientRect();
+        r.remove();
+        for(let j=0;j<30;j++){
+          const s=document.createElement("div");
+          s.className="spark";
+          s.style.left=pos.left+"px";
+          s.style.top=pos.top+"px";
+          s.style.background=["#ff6fae","#ffd166","#fff","#a8e6cf"][Math.random()*4|0];
+          s.style.setProperty("--x",(Math.random()-0.5)*500+"px");
+          s.style.setProperty("--y",(Math.random()-0.5)*500+"px");
+          document.body.appendChild(s);
+          setTimeout(()=>s.remove(),1600);
+        }
+      },900);
+    },i*260);
+  }
+}
+
+/* MESSAGES */
+const messages=[
+{
+title:"🎂 Happy Birthday Bestiee",
+text:"Welcome to your 17th year 🌸 May this year bring courage, confidence, peace, happiness — and many days where your brain agrees to rest."
+},
+{
+title:"💖 Always Special",
+text:"Ek baat yaad rakhna — tu mere liye bohot special hai. Hamesha rahegi. No conditions. No explanations."
+},
+{
+title:"🫶 Support Mode Always ON",
+text:"Jab bhi cheezein heavy lagne lage, mood off ho, ya bas kisi ko daantne ka mann kare — yaad karna uss good boy ko jo hamesha ready hai sunne ke liye."
+},
+{
+title:"✨ You — In One Paragraph",
+text:"Tu ek cutie hai, smart hai, intelligent hai, thodi si bhootni bhi 😌, aur definitely ek golden girl ✨"
+}
+];
+
+let msgIndex=0;
+function showMsg(){
+  document.getElementById("msgTitle").innerText=messages[msgIndex].title;
+  document.getElementById("msgText").innerText=messages[msgIndex].text;
+}
+function nextMsg(){
+  msgIndex++;
+  if(msgIndex<messages.length){
+    showMsg();
+  }
+}
+showMsg();
+</script>
+
+</body>
+</html>
